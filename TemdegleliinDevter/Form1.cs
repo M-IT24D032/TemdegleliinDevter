@@ -17,11 +17,19 @@ namespace TemdegleliinDevter
         private ToolStripStatusLabel lblCol = null!;
         private ToolStripStatusLabel lblLineRight = null!;
 
+        private int noteCounter = 1;
+
         public Form1()
         {
             InitializeComponent();
             SetupUI();
-            AddNewTab("Шинэ тэмдэглэл", "");
+            AddNewTab($"Тэмдэглэл{noteCounter}", "");
+        }
+
+        private void CreateNextNoteTab()
+        {
+            noteCounter++;
+            AddNewTab($"Тэмдэглэл{noteCounter}", "");
         }
 
         private void SetupUI()
@@ -33,7 +41,7 @@ namespace TemdegleliinDevter
             menuStrip = new MenuStrip();
 
             var mnuFile = new ToolStripMenuItem("Файл");
-            mnuFile.DropDownItems.Add("Шинэ", null, (s, e) => AddNewTab("Шинэ тэмдэглэл", ""));
+            mnuFile.DropDownItems.Add("Шинэ", null, (s, e) => CreateNextNoteTab());
             mnuFile.DropDownItems.Add("Нээх...", null, OpenFile_Click);
             mnuFile.DropDownItems.Add("Хадгалах", null, SaveFile_Click);
             mnuFile.DropDownItems.Add(new ToolStripSeparator());
@@ -73,7 +81,7 @@ namespace TemdegleliinDevter
                 GripStyle = ToolStripGripStyle.Hidden
             };
 
-            var btnNew = new ToolStripButton("📄", null, (s, e) => AddNewTab("Шинэ тэмдэглэл", "")) { ToolTipText = "Шинэ" };
+            var btnNew = new ToolStripButton("📄", null, (s, e) => CreateNextNoteTab()) { ToolTipText = "Шинэ" };
             var btnOpen = new ToolStripButton("📂", null, OpenFile_Click) { ToolTipText = "Нээх" };
             var btnSave = new ToolStripButton("💾", null, SaveFile_Click) { ToolTipText = "Хадгалах" };
             var btnSaveAll = new ToolStripButton("🖫", null, SaveFile_Click) { ToolTipText = "Хадгалах" };
